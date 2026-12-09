@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261209-220440-1304-ChirvasituCusickRulesMatrixOrderConjecture61",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $i>j\\ge 1$ be integers. Define $R(i,j)$ to be the $2^i\\times 2^i$ rules matrix of Eq. (6-3) for the quadratic rotation-symmetric binomial $(0,j)+(0,i)$. Its two basic blocks are\n$$\nH_0=\\begin{pmatrix}1&1\\\\1&-1\\end{pmatrix},\\qquad\nH_1=\\begin{pmatrix}1&1\\\\-1&1\\end{pmatrix}.\n$$\nFor $k=0,\\ldots,2^{i-1}-1$, take $H_{\\lfloor k/2^{j-1}\\rfloor\\bmod 2}$. Append $2^{i-1}-1$ zero columns after each of its two columns and cyclically shift each resulting row $k$ places to the right. Stack these two-row blocks from top to bottom in increasing order of $k$.\n\nIs it true that for every such pair $(i,j)$ both of the following assertions hold?\n\n1. Every complex eigenvalue $\\lambda$ of $R(i,j)$ is $\\sqrt{2}$ times a root of unity. Equivalently, for each $\\lambda$ there is an integer $m\\ge 1$ with $(\\lambda/\\sqrt{2})^m=1$.\n2. The multiplicative order of $R(i,j)/\\sqrt{2}$ is exactly $2\\,\\operatorname{lcm}(4,i-j,i+j)$. The order is the least positive power giving the identity matrix.",
+          "title": "Chirvasitu–Cusick Conjecture 6.1 on the spectrum and order of binomial rules matrices",
+          "value": "The rules matrices encode Hamming-weight recurrences. The conjecture predicts both the shape of the spectrum and an exact period for powers of the normalized matrix."
+        },
+        "zh": {
+          "statement": "设 $i>j\\ge 1$ 为整数。令 $R(i,j)$ 为式 (6-3) 定义的、对应二次旋转对称二项式 $(0,j)+(0,i)$ 的 $2^i\\times 2^i$ 规则矩阵。它使用以下两个基本块。\n$$\nH_0=\\begin{pmatrix}1&1\\\\1&-1\\end{pmatrix},\\qquad\nH_1=\\begin{pmatrix}1&1\\\\-1&1\\end{pmatrix}.\n$$\n对于 $k=0,\\ldots,2^{i-1}-1$，取 $H_{\\lfloor k/2^{j-1}\\rfloor\\bmod 2}$，在它的每一列后补 $2^{i-1}-1$ 列零，再将所得的每一行向右循环平移 $k$ 位。按 $k$ 递增的顺序，将这些两行块从上到下堆叠。\n\n对每个这样的 $(i,j)$，以下两项是否都成立？\n\n1. $R(i,j)$ 的每个复特征值 $\\lambda$ 都是某个单位根的 $\\sqrt{2}$ 倍。等价地，对每个 $\\lambda$ 都存在整数 $m\\ge 1$ 使 $(\\lambda/\\sqrt{2})^m=1$。\n2. $R(i,j)/\\sqrt{2}$ 的乘法阶恰为 $2\\,\\operatorname{lcm}(4,i-j,i+j)$。这里的阶是使矩阵幂等于单位矩阵的最小正整数指数。",
+          "title": "Chirvasitu–Cusick 猜想 6.1（二项式规则矩阵的谱与阶）",
+          "value": "规则矩阵编码汉明重量的递推关系。猜想同时预测谱的形态以及归一化矩阵幂的精确周期。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Alexandru Chirvasitu",
+          "Thomas W. Cusick"
+        ],
+        "locator": "Section 6, Conjecture 6.1 and Eq. (6-3), printed p. 19. The matrices H₀ and H₁ are defined on p. 18.",
+        "path": "README.md",
+        "prior_credit": "Chirvasitu and Cusick posed both clauses in arXiv v1. The cited TrureTuring declaration refutes their conjunction through the exact order clause at (i,j) = (8,4). The spectral clause on its own lies outside that refutation.",
+        "revision": "da75669ce6984d5d424a4e85ce6bbd70c44a0c8e",
+        "sha256": "7c95f644b94aa704291b82141af09ef21f012ac1ca68a45e02ca5ef698ea56e6"
+      },
+      "state": "preparing",
+      "target_digest": "6455ac8f8db2cce39085dc68a1827ba54e859ea028c8d39e30d1f21d88e04ae1"
+    }
+  }
 }
