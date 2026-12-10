@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The hypotheses exclude j = 0 and i = j and retain the first pair i = 2, j = 1.",
+      "clause": "domain",
+      "conclusion": "The two properties apply to R(i,j) of the quadratic binomial with those two offsets and to no additional parameters.",
+      "definitions": "The natural binders and two inequalities encode exactly the integer pairs i > j ≥ 1 in Eq. (6-3).",
+      "dependencies": "Section 6 makes i and j the binomial offsets. The auxiliary finite dimensions use the resulting lower bound on i.",
+      "hypotheses": "The hypotheses 1 ≤ j and j < i imply i ≥ 2. The source imposes these same bounds on the two offsets.",
+      "nonvacuity": "The pair (2,1) is in the stated domain and gives a square matrix with four rows and four columns.",
+      "quantifiers": "Every admissible ordered pair is quantified before either assertion, and each assertion uses the same pair.",
+      "scope_and_credit": "The range and binomial label belong to the authors’ Eq. (6-3) and Conjecture 6.1 on page 19.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Row and column bounds are Fin 2, including the zero and one indices where the displayed signs are read.",
+      "clause": "basic-blocks",
+      "conclusion": "Both definitions preserve all four entries and distinguish the second-row sign patterns of the two matrices.",
+      "definitions": "In row order H0 is (1,1), (1,−1), and H1 is (1,1), (−1,1), exactly as in Section 6.",
+      "dependencies": "The displayed pair in Section 6 supplies the entries. The integer matrices feed blockH before any scalar embedding.",
+      "hypotheses": "The constants have integer entries and need no hypotheses. They are used as blocks under the conjecture’s domain.",
+      "nonvacuity": "Each block has two rows and two columns with entries ±1, so the later operations begin with actual rows and columns.",
+      "quantifiers": "The two constant two-by-two matrices are defined once and are available for every admissible pair.",
+      "scope_and_credit": "The blocks come from Chirvasitu and Cusick’s definition on printed page 18 of the fixed v1.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For j = 1 the group has length one. At k = 2^(j−1), the selection switches to H1.",
+      "clause": "block-selection",
+      "conclusion": "The sequence starts with H0 and switches matrix after every group of 2^(j−1) consecutive blocks.",
+      "definitions": "Natural division by 2^(j−1) takes the floor of the quotient. Its remainder modulo two selects H0 or H1.",
+      "dependencies": "The two constant blocks are the inputs to blockH. Section 6 describes substitution in batches in Eq. (6-3).",
+      "hypotheses": "The lower bound j ≥ 1 ensures j−1 is the intended nonnegative exponent and gives a positive group size.",
+      "nonvacuity": "Because i > j, there are at least two groups across the stack, so both block types occur.",
+      "quantifiers": "Each zero-based block index k from zero through 2^(i−1)−1 determines one selection for each admissible j.",
+      "scope_and_credit": "The floor and parity notation expresses the alternating groups in the authors’ construction, with the initial H0 retained.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Block zero uses an identity rotation. Modular column indices account for wraparound at the end of the padded row.",
+      "clause": "padding-rotation",
+      "conclusion": "The construction appends 2^(i−1)−1 zeros after each original column and shifts the resulting rows cyclically to the right.",
+      "definitions": "The pad definition reads original columns at multiples of the stride and inserts zeros elsewhere. Rotation reads column b−k modulo the width.",
+      "dependencies": "The two bullets on printed page 19 define padding and rotation. The R definition calls pad before rot with the stated parameters.",
+      "hypotheses": "The stride is 2^(i−1) after padding and the width is 2·2^(i−1), which is positive throughout the domain.",
+      "nonvacuity": "At (2,1) there is one zero column after each original column, and the stack includes both shifts zero and one.",
+      "quantifiers": "The operation applies to every column and both rows of each selected block, with shift k for block k.",
+      "scope_and_credit": "The padding amount and rightward orientation follow Eq. (6-3) and the explicit π and ρ conventions in Section 6.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The row with index zero comes from H0 with shift zero. The final row comes from the second row of the last block.",
+      "clause": "ordered-stack",
+      "conclusion": "The stack has 2^i rows and 2^i columns. The real square presentation preserves entries and their order.",
+      "definitions": "The finite product row index gives block k and in-block row c from row number 2k+c. The column cast preserves indices.",
+      "dependencies": "Fin product indexing assembles each padded and rotated block. Rsq changes the bound presentation and embeds integer entries into ℝ.",
+      "hypotheses": "On the admissible domain i ≥ 2, both index lengths 2^(i−1)·2 and 2·2^(i−1) equal 2^i.",
+      "nonvacuity": "The first admissible pair gives two ordered two-row blocks, so the stack construction has actual rows to index.",
+      "quantifiers": "Every one of the 2^(i−1) blocks appears in increasing order, and both rows are retained in their original order.",
+      "scope_and_credit": "Equation (6-3) on printed page 19 fixes the stack used by both claims of Conjecture 6.1.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The exponent one is allowed and zero is excluded. The nonzero divisor √2 makes the root-of-unity reformulation equivalent.",
+      "clause": "complex-spectrum",
+      "conclusion": "The equality (μ/√2)^n = 1 with n > 0 expresses that μ is √2 times a root of unity.",
+      "definitions": "For a finite complex square matrix, its complex spectrum consists of its eigenvalues. Dividing μ by the positive √2 expresses the unit root condition.",
+      "dependencies": "The statement uses the first sentence of Conjecture 6.1 and the complexification of the Eq. (6-3) matrix.",
+      "hypotheses": "The spectral clause uses the complex entrywise image of the real square matrix, with the same admissible indices and no spectral exception.",
+      "nonvacuity": "The finite complex matrices in the admissible range have positive dimension and therefore have complex eigenvalues.",
+      "quantifiers": "For every admissible pair and every member μ of the complex spectrum, the target asks for a positive natural exponent that may depend on μ.",
+      "scope_and_credit": "The authors’ first conjectural clause is retained in full. The upstream refutation selects the order clause and leaves this spectral clause open in that declaration.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The candidate order is positive because all lcm arguments are positive. Equality with orderOf encodes the least positive identity power.",
+      "clause": "exact-order",
+      "conclusion": "The asserted order is exactly twice the least common multiple of 4, i−j and i+j. The nested lcm has the same value.",
+      "definitions": "The normalization is scalar multiplication by the reciprocal of the real √2. Matrix multiplication and the identity define orderOf.",
+      "dependencies": "The clause uses Rsq with its real entry embedding and Mathlib orderOf. The proposed equality is the second sentence on printed page 19.",
+      "hypotheses": "The source bounds give i−j > 0 and i+j > 0, making natural subtraction agree with integer subtraction on the given pairs.",
+      "nonvacuity": "The admissible pair (8,4) gives the concrete predicted order 24, which the cited declaration uses to refute the equality.",
+      "quantifiers": "The second conjunct asserts the order equality for every pair already in the common index domain.",
+      "scope_and_credit": "Chirvasitu and Cusick proposed this order equality. TrureTuring’s fixed result refutes the conjunction using this clause at (8,4).",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "02ec126b96c1354d638b77d82bac61b72fff4559efc8c02a4876e1d9bce7fc80",
+  "repository": "lean4human/L4H-20261209-220440-1304-ChirvasituCusickRulesMatrixOrderConjecture61",
+  "reviewer_operation": "site-review-NREInu4qS5vw27esj5museY9krtGmbJ5L_plR-5qIrA",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Printed pages 18–19 of arXiv:2304.12734v1 supply both basic blocks, padding and rotation, their alternation and stack in Eq. (6-3), and the two claims of Conjecture 6.1. The frozen manuscript states their shared integer range and both conclusions. The frozen Lean target builds the same ordered matrix, takes the spectrum over the complex numbers and specifies the exact order under real matrix multiplication. Its conjunction preserves the full conjecture and the separate fixed upstream declaration refutes that same conjunction.",
+  "source_digest": "7c95f644b94aa704291b82141af09ef21f012ac1ca68a45e02ca5ef698ea56e6",
+  "target_id": "proposition"
+}

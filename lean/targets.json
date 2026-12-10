@@ -24,6 +24,30 @@
           "value": "规则矩阵编码汉明重量的递推关系。猜想同时预测谱的形态以及归一化矩阵幂的精确周期。"
         }
       },
+      "review": {
+        "boundary_cases": "The lower bounds admit (2,1), allow the block alternation length one and imply i−j ≥ 1. The positive widths make the modular row shifts defined.",
+        "correspondence": {
+          "conclusion": "For each pair the complex eigenvalues are scaled roots of unity and the normalized real matrix has the exact stated multiplicative order.",
+          "correspondence": "The finite row index recovers the block and in-block row. The spectrum quantifier and positive power witness express the first clause, and orderOf with the nested lcm expresses the second clause.",
+          "definitions": "The target preserves the two integer blocks, the alternating batches, zero-column padding, rightward cyclic shifts and ordered vertical stack. It embeds the same entries into real and complex matrices.",
+          "hypotheses": "Every integer pair with i > j ≥ 1 is represented by natural indices satisfying 1 ≤ j and j < i.",
+          "reviewer": "site-review-NREInu4qS5vw27esj5museY9krtGmbJ5L_plR-5qIrA",
+          "scope": "The registered proposition is the conjunction from the original v1 conjecture. The cited upstream declaration supplies a disproof of that conjunction using the order clause.",
+          "source_statement": "Section 6, printed pages 18–19 of arXiv:2304.12734v1, including Eq. (6-3) and both sentences of Conjecture 6.1."
+        },
+        "dependencies": "The source is fixed to arXiv v1. The target imports Mathlib. The separate proof submission imports the cited TrureTuring module at commit 0bfd2147cbda680ea2e9b4872abf86ad8ca7d1e5.",
+        "domains": "Integer matrices give the block entries. Real square matrices give the normalized order, and their complex entrywise images give the spectrum.",
+        "evidence": {
+          "audit_sha256": "f37fa180428fb63a70c9932ebd6b6116f33606f5e2e9cddc75d95ff74ad38142",
+          "owner_pull_request": 1,
+          "proposal_sha256": "02ec126b96c1354d638b77d82bac61b72fff4559efc8c02a4876e1d9bce7fc80"
+        },
+        "nonvacuity": "The pair (2,1) supplies a four-by-four matrix in the domain. Every admissible square matrix has positive dimension, and its complex spectrum is nonempty.",
+        "preparer": "site-publication-da75669ce6984d5d424a4e85ce6bbd70c44a0c8e",
+        "reviewer": "site-review-NREInu4qS5vw27esj5museY9krtGmbJ5L_plR-5qIrA",
+        "source_sha256": "7c95f644b94aa704291b82141af09ef21f012ac1ca68a45e02ca5ef698ea56e6",
+        "target_digest": "6455ac8f8db2cce39085dc68a1827ba54e859ea028c8d39e30d1f21d88e04ae1"
+      },
       "source": {
         "authors": [
           "Alexandru Chirvasitu",
@@ -35,7 +59,7 @@
         "revision": "da75669ce6984d5d424a4e85ce6bbd70c44a0c8e",
         "sha256": "7c95f644b94aa704291b82141af09ef21f012ac1ca68a45e02ca5ef698ea56e6"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "6455ac8f8db2cce39085dc68a1827ba54e859ea028c8d39e30d1f21d88e04ae1"
     }
   }

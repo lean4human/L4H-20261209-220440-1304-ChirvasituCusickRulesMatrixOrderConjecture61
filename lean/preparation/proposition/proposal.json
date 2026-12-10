@@ -1,0 +1,112 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $i>j\\ge 1$ be integers. Define $R(i,j)$ to be the $2^i\\times 2^i$ rules matrix of Eq. (6-3) for the quadratic rotation-symmetric binomial $(0,j)+(0,i)$.",
+      "id": "domain",
+      "lean_fragment": "∀ i j : ℕ, 1 ≤ j → j < i →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\nH_0=\\begin{pmatrix}1&1\\\\1&-1\\end{pmatrix},\\qquad\nH_1=\\begin{pmatrix}1&1\\\\-1&1\\end{pmatrix}.\n$$",
+      "id": "basic-blocks",
+      "lean_fragment": "def ChirvasituCusick61.H0 : Matrix (Fin 2) (Fin 2) ℤ := !![1, 1; 1, -1]\n\ndef ChirvasituCusick61.H1 : Matrix (Fin 2) (Fin 2) ℤ := !![1, 1; -1, 1]",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For $k=0,\\ldots,2^{i-1}-1$, take $H_{\\lfloor k/2^{j-1}\\rfloor\\bmod 2}$.",
+      "id": "block-selection",
+      "lean_fragment": "  if (k / 2 ^ (j - 1)) % 2 = 0 then ChirvasituCusick61.H0 else ChirvasituCusick61.H1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Append $2^{i-1}-1$ zero columns after each of its two columns and cyclically shift each resulting row $k$ places to the right.",
+      "id": "padding-rotation",
+      "lean_fragment": "def ChirvasituCusick61.pad {r c : ℕ} (k : ℕ) (M : Matrix (Fin r) (Fin c) ℤ) :\n    Matrix (Fin r) (Fin (c * (k + 1))) ℤ :=\n  fun a b => if h : b.val % (k + 1) = 0 then M a ⟨b.val / (k + 1), by\n    exact Nat.div_lt_of_lt_mul (by simp [Nat.mul_comm])⟩ else 0\n\n/-- Rotate each row k places to the right. -/\ndef ChirvasituCusick61.rot {r n : ℕ} [NeZero n] (k : ℕ) (M : Matrix (Fin r) (Fin n) ℤ) :\n    Matrix (Fin r) (Fin n) ℤ :=\n  fun a b => M a ⟨(b.val + n - k % n) % n, Nat.mod_lt _ (Nat.pos_of_neZero n)⟩",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Stack these two-row blocks from top to bottom in increasing order of $k$.",
+      "id": "ordered-stack",
+      "lean_fragment": "def ChirvasituCusick61.R (i j : ℕ) : Matrix (Fin (2 ^ (i - 1) * 2)) (Fin (2 * 2 ^ (i - 1))) ℤ :=\n  fun a b =>\n    let p := finProdFinEquiv.symm a\n    ChirvasituCusick61.rot p.1.val\n      (ChirvasituCusick61.pad (2 ^ (i - 1) - 1) (ChirvasituCusick61.blockH j p.1.val)) p.2\n      (Fin.cast (by rw [Nat.sub_add_cancel (Nat.one_le_two_pow)]) b)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Every complex eigenvalue $\\lambda$ of $R(i,j)$ is $\\sqrt{2}$ times a root of unity. Equivalently, for each $\\lambda$ there is an integer $m\\ge 1$ with $(\\lambda/\\sqrt{2})^m=1$.",
+      "id": "complex-spectrum",
+      "lean_fragment": "    (∀ μ ∈ spectrum ℂ ((ChirvasituCusick61.Rsq i j).map (Complex.ofReal)),\n      ∃ n : ℕ, 0 < n ∧ (μ / (Real.sqrt 2 : ℂ)) ^ n = 1)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The multiplicative order of $R(i,j)/\\sqrt{2}$ is exactly $2\\,\\operatorname{lcm}(4,i-j,i+j)$. The order is the least positive power giving the identity matrix.",
+      "id": "exact-order",
+      "lean_fragment": "    orderOf ((Real.sqrt 2)⁻¹ • ChirvasituCusick61.Rsq i j) = 2 * Nat.lcm 4 (Nat.lcm (i - j) (i + j))",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-da75669ce6984d5d424a4e85ce6bbd70c44a0c8e",
+  "reading": {
+    "en": {
+      "contribution": "The Lean statement constructs the matrix of Eq. (6-3) entry by entry and records both assertions over the full admissible range of offsets.",
+      "credit": "Alexandru Chirvasitu and Thomas W. Cusick formulated Conjecture 6.1 in arXiv:2304.12734v1. The cited TrureTuring declaration refutes their conjunction through the order clause at (8,4).",
+      "motivation": "Rules matrices encode recurrences for the Hamming weights of rotation-symmetric Boolean functions. The conjecture predicts the complex eigenvalues and the exact period of powers of the normalized binomial rules matrix.",
+      "statement": "Let $i>j\\ge 1$ be integers. Define $R(i,j)$ to be the $2^i\\times 2^i$ rules matrix of Eq. (6-3) for the quadratic rotation-symmetric binomial $(0,j)+(0,i)$. Its two basic blocks are\n$$\nH_0=\\begin{pmatrix}1&1\\\\1&-1\\end{pmatrix},\\qquad\nH_1=\\begin{pmatrix}1&1\\\\-1&1\\end{pmatrix}.\n$$\nFor $k=0,\\ldots,2^{i-1}-1$, take $H_{\\lfloor k/2^{j-1}\\rfloor\\bmod 2}$. Append $2^{i-1}-1$ zero columns after each of its two columns and cyclically shift each resulting row $k$ places to the right. Stack these two-row blocks from top to bottom in increasing order of $k$.\n\nIs it true that for every such pair $(i,j)$ both of the following assertions hold?\n\n1. Every complex eigenvalue $\\lambda$ of $R(i,j)$ is $\\sqrt{2}$ times a root of unity. Equivalently, for each $\\lambda$ there is an integer $m\\ge 1$ with $(\\lambda/\\sqrt{2})^m=1$.\n2. The multiplicative order of $R(i,j)/\\sqrt{2}$ is exactly $2\\,\\operatorname{lcm}(4,i-j,i+j)$. The order is the least positive power giving the identity matrix.",
+      "title": "Chirvasitu–Cusick Conjecture 6.1 on the spectrum and order of binomial rules matrices"
+    },
+    "zh": {
+      "contribution": "Lean 按式 (6-3) 逐项定义矩阵，并对所有满足原文条件的指标保留谱与乘法阶两项断言。",
+      "credit": "Alexandru Chirvasitu 与 Thomas W. Cusick 在 arXiv:2304.12734v1 中提出猜想 6.1。所引 TrureTuring 声明以 (8,4) 处的阶反例否证两项的合取。",
+      "motivation": "规则矩阵编码旋转对称布尔函数汉明重量的递推。原猜想预测二项式规则矩阵的复特征值结构和归一化后矩阵幂的精确周期。",
+      "statement": "设 $i>j\\ge 1$ 为整数。令 $R(i,j)$ 为式 (6-3) 定义的、对应二次旋转对称二项式 $(0,j)+(0,i)$ 的 $2^i\\times 2^i$ 规则矩阵。它使用以下两个基本块。\n$$\nH_0=\\begin{pmatrix}1&1\\\\1&-1\\end{pmatrix},\\qquad\nH_1=\\begin{pmatrix}1&1\\\\-1&1\\end{pmatrix}.\n$$\n对于 $k=0,\\ldots,2^{i-1}-1$，取 $H_{\\lfloor k/2^{j-1}\\rfloor\\bmod 2}$，在它的每一列后补 $2^{i-1}-1$ 列零，再将所得的每一行向右循环平移 $k$ 位。按 $k$ 递增的顺序，将这些两行块从上到下堆叠。\n\n对每个这样的 $(i,j)$，以下两项是否都成立？\n\n1. $R(i,j)$ 的每个复特征值 $\\lambda$ 都是某个单位根的 $\\sqrt{2}$ 倍。等价地，对每个 $\\lambda$ 都存在整数 $m\\ge 1$ 使 $(\\lambda/\\sqrt{2})^m=1$。\n2. $R(i,j)/\\sqrt{2}$ 的乘法阶恰为 $2\\,\\operatorname{lcm}(4,i-j,i+j)$。这里的阶是使矩阵幂等于单位矩阵的最小正整数指数。",
+      "title": "Chirvasitu–Cusick 猜想 6.1（二项式规则矩阵的谱与阶）"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-220440-1304-ChirvasituCusickRulesMatrixOrderConjecture61",
+  "review_scope": {
+    "boundary_cases": "The lower bounds admit (2,1), allow the block alternation length one and imply i−j ≥ 1. The positive widths make the modular row shifts defined.",
+    "correspondence": {
+      "conclusion": "For each pair the complex eigenvalues are scaled roots of unity and the normalized real matrix has the exact stated multiplicative order.",
+      "correspondence": "The finite row index recovers the block and in-block row. The spectrum quantifier and positive power witness express the first clause, and orderOf with the nested lcm expresses the second clause.",
+      "definitions": "The target preserves the two integer blocks, the alternating batches, zero-column padding, rightward cyclic shifts and ordered vertical stack. It embeds the same entries into real and complex matrices.",
+      "hypotheses": "Every integer pair with i > j ≥ 1 is represented by natural indices satisfying 1 ≤ j and j < i.",
+      "reviewer": "site-review-NREInu4qS5vw27esj5museY9krtGmbJ5L_plR-5qIrA",
+      "scope": "The registered proposition is the conjunction from the original v1 conjecture. The cited upstream declaration supplies a disproof of that conjunction using the order clause.",
+      "source_statement": "Section 6, printed pages 18–19 of arXiv:2304.12734v1, including Eq. (6-3) and both sentences of Conjecture 6.1."
+    },
+    "dependencies": "The source is fixed to arXiv v1. The target imports Mathlib. The separate proof submission imports the cited TrureTuring module at commit 0bfd2147cbda680ea2e9b4872abf86ad8ca7d1e5.",
+    "domains": "Integer matrices give the block entries. Real square matrices give the normalized order, and their complex entrywise images give the spectrum.",
+    "nonvacuity": "The pair (2,1) supplies a four-by-four matrix in the domain. Every admissible square matrix has positive dimension, and its complex spectrum is nonempty.",
+    "preparer": "site-publication-da75669ce6984d5d424a4e85ce6bbd70c44a0c8e",
+    "reviewer": "site-review-NREInu4qS5vw27esj5museY9krtGmbJ5L_plR-5qIrA",
+    "source_sha256": "7c95f644b94aa704291b82141af09ef21f012ac1ca68a45e02ca5ef698ea56e6",
+    "target_digest": "6455ac8f8db2cce39085dc68a1827ba54e859ea028c8d39e30d1f21d88e04ae1"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Alexandru Chirvasitu",
+      "Thomas W. Cusick"
+    ],
+    "locator": "Section 6, Conjecture 6.1 and Eq. (6-3), printed p. 19. The matrices H₀ and H₁ are defined on p. 18.",
+    "path": "README.md",
+    "prior_credit": "Chirvasitu and Cusick posed both clauses in arXiv v1. The cited TrureTuring declaration refutes their conjunction through the exact order clause at (i,j) = (8,4). The spectral clause on its own lies outside that refutation.",
+    "revision": "da75669ce6984d5d424a4e85ce6bbd70c44a0c8e",
+    "sha256": "7c95f644b94aa704291b82141af09ef21f012ac1ca68a45e02ca5ef698ea56e6"
+  },
+  "source_digest": "7c95f644b94aa704291b82141af09ef21f012ac1ca68a45e02ca5ef698ea56e6",
+  "sources": {
+    "README.md": {
+      "sha256": "7c95f644b94aa704291b82141af09ef21f012ac1ca68a45e02ca5ef698ea56e6"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen Matrix\n\n/-- The two blocks used in Eq. (6-3). -/\ndef ChirvasituCusick61.H0 : Matrix (Fin 2) (Fin 2) ℤ := !![1, 1; 1, -1]\n\ndef ChirvasituCusick61.H1 : Matrix (Fin 2) (Fin 2) ℤ := !![1, 1; -1, 1]\n\n/-- Append k zero columns after every column. -/\ndef ChirvasituCusick61.pad {r c : ℕ} (k : ℕ) (M : Matrix (Fin r) (Fin c) ℤ) :\n    Matrix (Fin r) (Fin (c * (k + 1))) ℤ :=\n  fun a b => if h : b.val % (k + 1) = 0 then M a ⟨b.val / (k + 1), by\n    exact Nat.div_lt_of_lt_mul (by simp [Nat.mul_comm])⟩ else 0\n\n/-- Rotate each row k places to the right. -/\ndef ChirvasituCusick61.rot {r n : ℕ} [NeZero n] (k : ℕ) (M : Matrix (Fin r) (Fin n) ℤ) :\n    Matrix (Fin r) (Fin n) ℤ :=\n  fun a b => M a ⟨(b.val + n - k % n) % n, Nat.mod_lt _ (Nat.pos_of_neZero n)⟩\n\n/-- Alternate H0 and H1 in groups of 2^(j-1) blocks, starting with H0. -/\ndef ChirvasituCusick61.blockH (j k : ℕ) : Matrix (Fin 2) (Fin 2) ℤ :=\n  if (k / 2 ^ (j - 1)) % 2 = 0 then ChirvasituCusick61.H0 else ChirvasituCusick61.H1\n\n/-- Stack the blocks of Eq. (6-3) in increasing order of the rotation index. -/\ndef ChirvasituCusick61.R (i j : ℕ) : Matrix (Fin (2 ^ (i - 1) * 2)) (Fin (2 * 2 ^ (i - 1))) ℤ :=\n  fun a b =>\n    let p := finProdFinEquiv.symm a\n    ChirvasituCusick61.rot p.1.val\n      (ChirvasituCusick61.pad (2 ^ (i - 1) - 1) (ChirvasituCusick61.blockH j p.1.val)) p.2\n      (Fin.cast (by rw [Nat.sub_add_cancel (Nat.one_le_two_pow)]) b)\n\n/-- Interpret the integer rules matrix as a real square matrix. -/\nnoncomputable def ChirvasituCusick61.Rsq (i j : ℕ) :\n    Matrix (Fin (2 * 2 ^ (i - 1))) (Fin (2 * 2 ^ (i - 1))) ℝ :=\n  (ChirvasituCusick61.R i j).submatrix (Fin.cast (Nat.mul_comm _ _)) id |>.map (Int.cast : ℤ → ℝ)\n\n/-- Chirvasitu–Cusick Conjecture 6.1, including both the spectrum and order assertions. -/\ndef wishpool_target_prop : Prop :=\n  ∀ i j : ℕ, 1 ≤ j → j < i →\n    (∀ μ ∈ spectrum ℂ ((ChirvasituCusick61.Rsq i j).map (Complex.ofReal)),\n      ∃ n : ℕ, 0 < n ∧ (μ / (Real.sqrt 2 : ℂ)) ^ n = 1) ∧\n    orderOf ((Real.sqrt 2)⁻¹ • ChirvasituCusick61.Rsq i j) = 2 * Nat.lcm 4 (Nat.lcm (i - j) (i + j))\n",
+    "state": "preparing",
+    "target_digest": "6455ac8f8db2cce39085dc68a1827ba54e859ea028c8d39e30d1f21d88e04ae1"
+  },
+  "target_id": "proposition"
+}
